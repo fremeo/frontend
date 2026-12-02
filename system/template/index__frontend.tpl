@@ -33,13 +33,6 @@
 		</div>
 		{block name="header"}
 			<header id="header" class="bg-body border-bottom">
-				<div class="{$D.R.Frontend.layout_container|default:'container'|escape} py-3">
-					<form method="get" action="{SCRIPT_NAME}artikel" role="search" class="d-flex gap-2 mx-auto" style="max-width: 32rem;">
-						<label class="visually-hidden" for="frontend-search">Produkte suchen</label>
-						{input p=['type' => 'search', 'id' => 'frontend-search', 'name' => 'D[SEARCH]', 'value' => $D.SEARCH|default:''|escape, 'placeholder' => 'Produkte suchen']}
-						<button class="btn btn-primary flex-shrink-0" type="submit" aria-label="Suchen" title="Suchen"><i class="fas fa-search" aria-hidden="true"></i></button>
-					</form>
-				</div>
 				<nav class="navbar navbar-expand-lg" aria-label="Hauptnavigation">
 					<div class="{$D.R.Frontend.layout_container|default:'container'|escape}">
 						{if $D.R.Frontend.logo_url|default:''}<a class="navbar-brand" href="{SCRIPT_NAME}"><img src="{$D.R.Frontend.logo_url|escape}" alt="{$D.R.Frontend.site_title|default:''|escape}" height="32"></a>{/if}

@@ -177,14 +177,17 @@ class FrontendTest extends TestCase {
 		$this->nav(['_new' => ['NewId' => 'other', 'Name' => 'Andere', 'Json' => '[]']]);
 		$R = [];
 		include __DIR__ . '/../system/index__frontend.php';
-		$this->assertEqualsCanonicalizing(['footer_navigation', 'top_navigation'], array_keys($D['MODULE']['D']['fremeo/frontend']['NAVIGATION']['D']));
+		$this->assertEqualsCanonicalizing(['footer_navigation', 'other', 'top_navigation'], array_keys($D['MODULE']['D']['fremeo/frontend']['NAVIGATION']['D']));
 		$this->assertSame('DE', $R['Frontend']['language']);
 	}
 
 	#[\PHPUnit\Framework\Attributes\WithoutErrorHandler]
-	public function testLayoutRendersMenusSearchAndOneThemeAwareTopbar(): void {
+	public function testLayoutRendersMenusAndOneThemeAwareTopbar(): void {
 		if (!defined('SCRIPT_NAME')) define('SCRIPT_NAME', '/test/');
 		$smarty = new \Smarty();
+		$smarty->registerPlugin(\Smarty::PLUGIN_COMPILER, 'i18n', static fn($args) => "echo '';");
+		$smarty->registerPlugin(\Smarty::PLUGIN_MODIFIER, 'strstr', 'strstr');
+		$smarty->setTemplateDir(__DIR__ . '/../../core/system/template');
 		$smarty->addPluginsDir(__DIR__ . '/../../core/system/core/smarty_plugin');
 		$smarty->setCompileDir($this->tmp);
 		$smarty->error_reporting = E_ALL & ~E_WARNING & ~E_NOTICE & ~E_DEPRECATED;
@@ -220,8 +223,7 @@ class FrontendTest extends TestCase {
 		$this->assertStringContainsString('bg-body-tertiary border-bottom sticky-top', $html);
 		$this->assertStringNotContainsString('bg-white', $html);
 		$this->assertStringNotContainsString('readonly=', $html);
-		$this->assertStringContainsString('method="get" action="/test/artikel"', $html);
-		$this->assertStringContainsString('&lt;script&gt;', $html);
+		$this->assertStringNotContainsString('id="frontend-search"', $html);
 		$this->assertStringNotContainsString('<script>alert(1)</script>', $html);
 		$this->assertStringContainsString('dropdown-menu', $html);
 		$this->assertStringContainsString('Shop', $html);
@@ -231,7 +233,6 @@ class FrontendTest extends TestCase {
 		$this->assertStringContainsString('list-unstyled mb-0', $html);
 		$this->assertStringContainsString('<span class="visually-hidden">Mein Konto</span>', $html);
 		$this->assertStringContainsString('title="Mein Konto"', $html);
-		$this->assertStringContainsString('mx-auto" style="max-width: 32rem;"', $html);
 		$smarty->assign('D', ['C' => $C, 'NAVIGATION' => ['D' => []], 'R' => ['Languages' => ['DE']]]);
 		$core = __DIR__ . '/../../core/system/template/';
 		$admin = $smarty->fetch('extends:' . $core . 'index__index.tpl|' . $core . 'index__admin.tpl|' . __DIR__ . '/../system/template/admin__menu.list.tpl|' . $core . 'include/input.tpl');

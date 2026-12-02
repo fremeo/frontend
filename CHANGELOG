@@ -1,5 +1,7 @@
 # Changelog
-#0.0.2 (unveroeffentlicht)
+#0.0.3
+- Produktsuche aus dem gemeinsamen Header entfernt; sie befindet sich in der Shop-Artikelliste.
+#0.0.2
 ~ Eigenes Versionsfeld aus composer.json entfernt; Paketversion wird aus Git/VCS abgeleitet.
 ! Horizontale Navigation richtet Menuepunkte auch ausserhalb einer navbar-expand-Umgebung nebeneinander aus; Dropdowns bleiben ueberlagernd, vertikale Variante unveraendert.
 ~ Navigation im Builder waehlt ausschliesslich bestehende Menues aus admin__menu.list; eigene Punkt-/Unterpunktbearbeitung entfernt. Komponentenlokale navigation.php liefert Dropdown und aktuelle Menue-Daten; Layout-Datenquellen bleiben erhalten.

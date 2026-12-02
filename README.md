@@ -33,8 +33,8 @@ Aussagekräftige Analyse‑ und Auswertungsfunktionen liefern wertvolle Einblick
 
 ### Navigation und Header
 Die obere Warenkorb-/Kontoleiste bleibt beim Scrollen sichtbar und folgt dem
-aktiven hellen oder dunklen Theme. Die Produktsuche sendet `D[SEARCH]` per GET an
-`artikel`; Suchfilter bleiben Aufgabe des Shop-Moduls.
+aktiven hellen oder dunklen Theme. Die Produktsuche befindet sich in der
+Artikelliste des Shop-Moduls statt im gemeinsamen Frontend-Header.
 
 Unter **Frontend → Menüs** werden `top_navigation` (Hauptnavigation mit
 Dropdowns) und `footer_navigation` (schlichte, vertikale Linkliste) gepflegt.
