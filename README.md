@@ -37,7 +37,8 @@ aktiven hellen oder dunklen Theme. Die Produktsuche befindet sich in der
 Artikelliste des Shop-Moduls statt im gemeinsamen Frontend-Header.
 
 Unter **Frontend → Menüs** werden `top_navigation` (Hauptnavigation mit
-Dropdowns) und `footer_navigation` (schlichte, vertikale Linkliste) gepflegt.
+Dropdowns) und `footer_navigation` (Links nebeneinander, Untereintraege
+darunter) gepflegt. Bei Platzmangel bricht die Footer-Navigation um.
 Beide unterstuetzen Untereintraege, Sprachtexte und den Aktiv-Schalter.
 Die Migration `20261106144000_navigation` legt fehlende IDs an, ohne vorhandene
 Menues zu ueberschreiben. Beide Menues starten leer und werden vom Benutzer gefuellt.

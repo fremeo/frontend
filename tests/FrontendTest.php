@@ -202,7 +202,7 @@ class FrontendTest extends TestCase {
 		$C->set('Builder', new \fremeo\core\Builder($this->db));
 		$C->set('Security', new \fremeo\core\Security());
 		$this->nav(['_new' => ['NewId' => 'top_navigation', 'Name' => 'Top', 'Json' => self::TREE]]);
-		$this->nav(['_new' => ['NewId' => 'footer_navigation', 'Name' => 'Footer', 'Json' => '[{"Title":{"EN":"Contact","DE":"Kontakt"},"Url":"kontakt","Target":"_blank"}]']]);
+		$this->nav(['_new' => ['NewId' => 'footer_navigation', 'Name' => 'Footer', 'Json' => '[{"Title":{"EN":"Contact","DE":"Kontakt"},"Url":"kontakt","Target":"_blank","Children":[{"Title":"Unterpunkt","Url":"kontakt/unterpunkt"},{"Title":"Weiterer Unterpunkt","Url":"kontakt/weiter"}]},{"Title":"Datenschutz","Url":"datenschutz"}]']]);
 		$smarty->assign('D', [
 			'C' => $C, 'SEARCH' => '"><script>alert(1)</script>', 'SESSION' => ['UserId' => 'test'],
 			'R' => ['ModuleId' => 'fremeo/frontend', 'Page' => 'index__frontend', 'Frontend' => ['language' => 'DE']],
@@ -231,6 +231,16 @@ class FrontendTest extends TestCase {
 		$this->assertStringContainsString('Kontakt', $html);
 		$this->assertStringContainsString('rel="noopener noreferrer"', $html);
 		$this->assertStringContainsString('list-unstyled mb-0', $html);
+		$this->assertStringNotContainsString('#footer nav > .component-navigation > ul', $html);
+		$theme = json_decode(file_get_contents(__DIR__ . '/../system/template/theme/basic/theme.json'), true, 512, JSON_THROW_ON_ERROR);
+		$this->assertContains('css/main.css', $theme['css']);
+		$this->assertStringContainsString('#footer nav > .component-navigation > ul', file_get_contents(__DIR__ . '/../system/template/theme/basic/css/main.css'));
+		$document = new \DOMDocument();
+		@$document->loadHTML('<?xml encoding="UTF-8">' . $html);
+		$xpath = new \DOMXPath($document);
+		$this->assertSame(2, $xpath->query('//footer//nav/div[contains(concat(" ", normalize-space(@class), " "), " component-navigation ")]/ul/li')->length);
+		$this->assertSame(2, $xpath->query('//footer//nav/div/ul/li[1]/ul[contains(concat(" ", normalize-space(@class), " "), " list-unstyled ")]/li')->length);
+		$this->assertSame(0, $xpath->query('//footer//nav//*[@data-bs-toggle="dropdown"]')->length);
 		$this->assertStringContainsString('<span class="visually-hidden">Mein Konto</span>', $html);
 		$this->assertStringContainsString('title="Mein Konto"', $html);
 		$smarty->assign('D', ['C' => $C, 'NAVIGATION' => ['D' => []], 'R' => ['Languages' => ['DE']]]);

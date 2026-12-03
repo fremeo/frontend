@@ -1,4 +1,7 @@
 # Changelog
+#0.0.4
+~ Deaktivierte Legacy-Regeln aus main.css entfernt und die Datei fuer Frontend-Styles aktiviert.
+! Footer-Navigation ordnet Links der ersten Ebene nebeneinander an; Untereintraege bleiben darunter sichtbar.
 #0.0.3
 - Produktsuche aus dem gemeinsamen Header entfernt; sie befindet sich in der Shop-Artikelliste.
 #0.0.2
